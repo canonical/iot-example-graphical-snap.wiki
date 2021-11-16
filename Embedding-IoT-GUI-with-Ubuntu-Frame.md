@@ -1,4 +1,4 @@
-# Developer Guide for Embedding IOT GUI with Ubuntu Frame
+# Developer Guide for Embedding IoT GUI with Ubuntu Frame
 
 ## Introducing Ubuntu Frame
 
