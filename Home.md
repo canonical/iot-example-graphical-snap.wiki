@@ -2,6 +2,8 @@
 
 This repository provides a generic Snapcraft recipe for Iot Graphics, a guide and some examples.
 
+These do not cover how to upload your snap to the snap store, nor building custom Ubuntu Core images with pre-configured snaps. That is documented on [snapcraft.io/docs](https://snapcraft.io/docs).
+
 To checkout the generic and example recipes:
 
     git clone https://github.com/MirServer/iot-example-graphical-snap.git
