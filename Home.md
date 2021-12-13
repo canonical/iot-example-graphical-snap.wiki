@@ -17,3 +17,4 @@ For a demonstration video see [Developing graphical applications for the Interne
 ## Other topics of interest
 
 * [How to configure audio on Ubuntu Core](https://github.com/MirServer/iot-example-graphical-snap/wiki/How-to-configure-audio-on-Ubuntu-Core)
+* [Pre-built IoT GUI Snaps](https://github.com/MirServer/iot-example-graphical-snap/wiki/Pre-built-IoT-GUI-Snaps)
