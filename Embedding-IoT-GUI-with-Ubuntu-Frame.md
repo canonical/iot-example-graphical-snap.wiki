@@ -15,7 +15,7 @@ In this tutorial we will concentrate on the steps specific to deploying your app
 3. packaging it as a snap and testing the snap works on your desktop
 4. packaging the snap for an IoT device and testing on the device
 
-## Setting up your development environment
+## Setting up your test environment
 
 Ubuntu Frame provides a tool for developers to simulate how their end application will look and respond in your development environment. So you don’t need to work directly on your target device to do the first design and usability iterations.
 
@@ -32,6 +32,8 @@ If you don't have git installed, now is a good time to install it (on Ubuntu the
 
 ## Proving your application works with Ubuntu Frame
 
+There can be problems with both getting your application to work well with Ubuntu Frame and with getting your application to work in a snap. To avoid confusing the two we recommend first testing your application with Ubuntu Frame before packaging it as a snap.
+
 The key thing to know about connecting a Wayland app to Ubuntu Frame is that the connection is controlled by the `WAYLAND_DISPLAY` environment variable. We need to set that to the same thing for both processes and, because you may be using a Wayland based desktop environment (which uses the default of `wayland-0`) we'll set it to `wayland-99`.
 
 In a terminal window (that we'll use for this section and the next section) type:
@@ -39,7 +41,7 @@ In a terminal window (that we'll use for this section and the next section) type
     export WAYLAND_DISPLAY=wayland-99
     ubuntu-frame&
 
-You should see a "Mir on X" window containing a graduated grey background.
+You should see a "Mir on X" window containing a graduated grey background.(Mir is the library on which Ubuntu Frame is based, and for testing in a window we use it’s “Mir on X” platform.)
 
 You can be using Electron, Flutter, Qt or any other toolkit or programming language to develop your graphic application. So we cannot describe here a sole path for checking all of them. Instead, we are going to use some examples. Now, still in the same terminal window:
 
@@ -49,6 +51,8 @@ You can be using Electron, Flutter, Qt or any other toolkit or programming langu
     gnome-mastermind
 
 Now Frame's "Mir on X" should contain the "Mastermind" game.
+
+If your application doesn’t appear or look right at this stage then this is the time to work out the fix. I.e. before packaging as a snap. We will see some examples of the problems you might encounter in the following examples.
 
 Close that (Ctrl-C) and try the next example...
 
@@ -72,15 +76,15 @@ Close that (Ctrl-C) and try the next example...
 
 Actually, that's enough examples. :grin:
 
-You can see how to prove that an application is able to work with Ubuntu Frame. The next step is to use snap packaging to prepare the application for use on an "Internet of Things" device.
-
 ## Packaging your application as a Snap
+
+You have seen how to prove that an application is able to work with Ubuntu Frame. The next step is to use snap packaging to prepare the application for use on an "Internet of Things" device.
 
 For use with Ubuntu Core your application needs to be packaged as a snap. This will also allow you to leverage over the air updates, automatic rollbacks, delta updates, update semantic channels and more. (If you don't use Ubuntu Core, but instead another form of Linux, we recommend you use snaps to get many of these advantages.)
 
-There's a lot of information about packaging snaps online, and the purpose here is not to teach about the snapcraft packaging tool or the Snap store. There are good resources for that elsewhere online. We instead focus on the things that are special to IoT graphics.
+There's a lot of information about [packaging snaps online](https://ubuntu.com/tutorials/create-your-first-snap#1-overview), and the purpose here is not to teach about the snapcraft packaging tool or the Snap store. There are good resources for that elsewhere online. We instead focus on the things that are special to IoT graphics.
 
-Much of what you find online about packaging GUI applications as a snap refers to packaging for "desktop". Some of that doesn't apply to the "Internet of Things" as Ubuntu Core and Ubuntu Server do not include everything a desktop installation does and the snaps need to run as "daemons" instead of being launched in a user session. In particular, there are various Snapcraft "extensions" that help writing snap recipes that integrate with the Desktop Environment (e.g. using the correct theme).
+Much of what you find online about packaging GUI applications as a snap refers to packaging for "desktop". Some of that doesn't apply to the "Internet of Things" as Ubuntu Core and Ubuntu Server do not include everything a desktop installation does and the snaps need to run as "daemons" instead of being launched in a user session. In particular, you should ignore Snapcraft "extensions" that help writing snap recipes that integrate with the Desktop Environment (e.g. using the correct theme).
 
 Writing Snap recipes without these extensions is not difficult as we'll illustrate for each of the example programs.
 
@@ -91,7 +95,18 @@ In the same terminal window you opened at the start of the last section type:
 
 If you look in `snap/snapcraft.yaml` you'll see a generic "snapcraft recipe" for an IoT graphics snap. You don't need to understand this right now, but this is where you will insert instructions for packaging your application.
 
-The customised snapcraft recipe for each example is on a corresponding branch in this repository so continue in the same terminal window:
+The customised snapcraft recipe for each example described in this guide (i.e. GTK, Qt and SDL2) is on a corresponding branch in this repository:
+
+    $ git branch -a
+    * master
+      remotes/origin/GTK3-mastermind
+      remotes/origin/HEAD -> origin/master
+      remotes/origin/Qt5-bomber
+      remotes/origin/SDL2-neverputt
+      remotes/origin/master
+
+Once we have the customized snapcraft recipe we will snap our example applications. 
+
 
 ### GTK: Mastermind
 
@@ -147,6 +162,16 @@ Close that (Ctrl-C) and try the next example...
 Now Frame's "Mir on X" should contain the "Neverputt" game.
 
 Close that (Ctrl-C) and close the Ubuntu Frame window. Your application has been successfully snapped.
+
+### Packaging your own application
+
+When packaging an application there are many issues to address: what needs to be in the snap, how does the runtime environment need to be configured and what interfaces are needed.
+
+You might get some inspiration from the examples we’ve given you can see the customisation used in each example using git diff for example:
+
+    git diff master SDL2-neverputt
+
+You’ll see, for example, the SDL_VIDEODRIVER settings and the neverballrc file in this example. But we can’t go into all the possibilities and tools in this guide. There are helpful docs and forums on the Snapcraft website.
 
 ## Building for and installing on a device
 
